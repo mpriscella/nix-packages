@@ -3,6 +3,6 @@
 # are both built from this one attribute set, so the two can never drift, and
 # non-flake consumers can `import` this file directly.
 pkgs: {
-  laravel-cloud-cli = pkgs.callPackage ./pkgs/laravel-cloud-cli.nix {};
+  laravel-cloud-cli = pkgs.callPackage ./pkgs/laravel-cloud-cli/package.nix {};
   laravel-lsp = pkgs.callPackage ./pkgs/laravel-lsp.nix {};
 }

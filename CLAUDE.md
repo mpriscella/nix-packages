@@ -39,8 +39,8 @@ dependencies resolve against the overlaid set.
 
 ### Package shape
 
-Both current packages follow the same pattern, and a new one of this kind should
-match it rather than inventing a shape:
+`laravel-lsp` (and any new prebuilt-artifact package) follows this pattern, and
+a new one of this kind should match it rather than inventing a shape:
 
 - `stdenvNoCC.mkDerivation (finalAttrs: { ... })` — the `finalAttrs` form so the
   `src` URL can interpolate `finalAttrs.version`, which is what lets
@@ -50,24 +50,31 @@ match it rather than inventing a shape:
   wraps it via `makeWrapper`.
 - `meta.mainProgram` set, since the binary name rarely matches `pname`.
 
+`laravel-cloud-cli` is the exception: upstream rewrote it in TypeScript at 0.8,
+so it is a `buildNpmPackage` over the npm tarball (prebuilt `dist/`,
+`dontNpmBuild`). Upstream's lockfile is pnpm's, so the package carries its own
+production-only `package-lock.json` and strips `devDependencies` and `scripts`
+from `package.json` to match. Its header comment has the update steps;
+`nix-update` can't regenerate the lockfile.
+
 ### PHAR packaging gotchas
 
-Both packages wrap a laravel-zero PHAR, and each hit a different sharp edge
-worth knowing before packaging a third:
+`laravel-lsp` wraps a laravel-zero PHAR, as `laravel-cloud-cli` did before
+0.8. Sharp edges worth knowing before packaging another:
 
 - **Writes beside the PHAR.** `laravel-lsp` hardwires its log directory to
   `dirname(Phar::running())` and aborts on boot from a read-only store. It is
   worked around by extracting the PHAR at build time and running the plain
-  entrypoint, which makes `Phar::running()` false. `laravel-cloud-cli` needs
-  none of this — it keeps state in `~/.config/cloud` — so it runs as a PHAR.
-  Check which case a new package is in before copying either one.
+  entrypoint, which makes `Phar::running()` false. The old PHP
+  `laravel-cloud-cli` needed none of this (it kept state in `~/.config/cloud`)
+  and ran as a PHAR. Check which case a new package is in.
 - **Completion command names.** Symfony derives the completion command name from
-  `basename(argv[0])`, so `laravel-cloud-cli` installs its PHAR as `cloud`
-  rather than `cloud.phar`. A `.phar` suffix silently produces completions bound
-  to the wrong command.
-- **Banner on stdout.** `cloud completions <shell> --print` prefixes a Laravel
-  Prompts banner whenever stdout is not a TTY, which it never is during a build.
-  It is stripped with `sed -n '/^#/,$p'`.
+  `basename(argv[0])`, so a PHAR installed as `foo.phar` silently produces
+  completions bound to `foo.phar`. Install it without the suffix.
+- **Banner on stdout.** Laravel Prompts commands print a banner ahead of their
+  output whenever stdout is not a TTY, which it never is during a build. The old
+  `laravel-cloud-cli` stripped it from its completion scripts with
+  `sed -n '/^#/,$p'`.
 
 ## Adding a package
 
