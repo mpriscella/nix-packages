@@ -8,13 +8,17 @@ repo itself.
 
 | Package             | Binary        | Description                                   |
 | ------------------- | ------------- | --------------------------------------------- |
-| `laravel-cloud-cli` | `cloud`       | CLI for Laravel Cloud (prebuilt PHAR)         |
+| `laravel-cloud-cli` | `cloud`       | CLI for Laravel Cloud (npm package)           |
 | `laravel-lsp`       | `laravel-lsp` | Official Laravel language server (prebuilt PHAR) |
 
-Both are `laravel-zero` applications distributed upstream as self-contained
-[Box](https://box-project.github.io/box/) PHARs committed to their repos. They
-are fetched and wrapped with a PHP interpreter rather than rebuilt from source,
-which would require Box plus a full Composer install.
+`laravel-lsp` is a `laravel-zero` application distributed upstream as a
+self-contained [Box](https://box-project.github.io/box/) PHAR committed to its
+repo. It is fetched and wrapped with a PHP interpreter rather than rebuilt from
+source, which would require Box plus a full Composer install.
+
+`laravel-cloud-cli` is a TypeScript (oclif) CLI. It is installed from its npm
+tarball, whose `dist/` is prebuilt, with its runtime dependencies pinned by
+`pkgs/laravel-cloud-cli/package-lock.json`.
 
 ## Usage
 
@@ -88,8 +92,12 @@ nix-update --flake <package>   # rewrites version and src hash in place
 nix build .#<package>          # verify
 ```
 
+`laravel-cloud-cli` also pins its npm dependencies in a lockfile that
+`nix-update` can't regenerate; follow the steps in the header of
+`pkgs/laravel-cloud-cli/package.nix` instead.
+
 ## Caveats
 
-Neither package's bundled self-updater can work — `cloud self-update` rewrites
-its own PHAR, and the Nix store is read-only. Bump the pinned `version` here
-instead.
+Neither package can update itself from the Nix store, which is read-only. Bump
+the pinned `version` here instead. `cloud`'s npm update notice is turned off for
+the same reason.
