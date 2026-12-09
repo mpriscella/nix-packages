@@ -19,8 +19,6 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - package: laravel
-            changelog: https://github.com/laravel/installer/releases
           - package: laravel-cli
             changelog: https://github.com/laravel/cli-releases/releases
           - package: laravel-cloud-cli
@@ -40,14 +38,6 @@ jobs:
         env:
           GITHUB_TOKEN: ${{ github.token }}
         run: nix develop -c scripts/update/${{ matrix.package }}.sh
-
-      - name: Flag a shadowed package nixpkgs has caught up with
-        if: steps.update.outputs.nixpkgs_caught_up == 'true'
-        run: >-
-          echo "::warning title=${{ matrix.package }} can be removed::nixpkgs-unstable
-          has ${{ matrix.package }} ${{ steps.update.outputs.nixpkgs_version }},
-          at or past upstream's ${{ steps.update.outputs.new_version }}. Delete
-          pkgs/${{ matrix.package }}/ and its line in default.nix."
 
       # PRs opened with the default GITHUB_TOKEN don't trigger other workflows,
       # so Flake Check (and its macOS build) only runs on them when

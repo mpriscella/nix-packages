@@ -8,7 +8,6 @@ repo itself.
 
 | Package             | Binary        | Description                                   |
 | ------------------- | ------------- | --------------------------------------------- |
-| `laravel`           | `laravel`     | Laravel installer, ahead of nixpkgs (source)  |
 | `laravel-cli`       | `laravel`     | Standalone Laravel CLI: PHP, Rust and Go apps (prebuilt binary) |
 | `laravel-cloud-cli` | `cloud`       | CLI for Laravel Cloud (npm package)           |
 | `laravel-lsp`       | `laravel-lsp` | Official Laravel language server (prebuilt PHAR) |
@@ -21,10 +20,6 @@ source, which would require Box plus a full Composer install.
 `laravel-cloud-cli` is a TypeScript (oclif) CLI. It is installed from its npm
 tarball, whose `dist/` is prebuilt, with its runtime dependencies pinned by
 `pkgs/laravel-cloud-cli/package-lock.json`.
-
-`laravel` is the exception to "not in nixpkgs": it shadows nixpkgs' package
-while nixpkgs lags upstream, and goes away once nixpkgs catches up. It is built
-from source with `buildComposerProject2`, as nixpkgs builds it.
 
 ## Usage
 

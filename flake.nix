@@ -53,12 +53,11 @@
             pkgs.nix-update
 
             # Used by scripts/update/*.sh, which the update-packages workflow
-            # runs: fetching upstream versions, and regenerating the lockfiles
+            # runs: fetching upstream versions, and regenerating the lockfile
             # that nix-update can't.
             pkgs.curl
             pkgs.jq
             pkgs.nodejs
-            pkgs.php.packages.composer
           ];
         };
       }

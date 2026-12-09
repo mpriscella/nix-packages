@@ -5,7 +5,7 @@
 # it, and refreshes every hash by blanking it and reading the real one back out
 # of the build's hash-mismatch error. Run them inside the dev shell
 # (`nix develop -c scripts/update/<package>.sh`), which provides GNU sed, curl,
-# jq, npm and composer.
+# jq and npm.
 #
 # When $GITHUB_OUTPUT is set (in Actions), they report `updated`,
 # `old_version` and `new_version` there for the workflow to build its PR from.
