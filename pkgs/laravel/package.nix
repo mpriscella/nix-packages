@@ -4,10 +4,9 @@
 # default.nix once nixpkgs' version is at or past this one.
 #
 # Upstream commits no composer.lock, so one is vendored here, as nixpkgs does.
-# To update: clone the new tag, run `composer install --no-scripts` in it, copy
-# its composer.lock here, bump `version`, then rebuild and take `hash` and
-# `vendorHash` from the mismatch errors. (`nix-update` can't regenerate the
-# lock.)
+# To update: `nix develop -c scripts/update/laravel.sh`, which regenerates the
+# lock from the new tag and refreshes `hash` and `vendorHash`. The Update
+# Packages workflow runs it daily. (`nix-update` can't regenerate the lock.)
 {
   lib,
   fetchFromGitHub,

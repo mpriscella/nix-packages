@@ -1,8 +1,8 @@
 # Registered in ../default.nix, which backs both `overlays.default` and
 # `packages.<system>.laravel-lsp`. To update: run
-# `nix-update --flake laravel-lsp` (available in the dev shell) — it finds the
-# latest GitHub release and refreshes version and src hash. Verify with
-# `nix build .#laravel-lsp`.
+# `nix develop -c scripts/update/laravel-lsp.sh`, which finds the latest GitHub
+# release and refreshes version and src hash. The Update Packages workflow runs
+# it daily.
 {
   lib,
   stdenvNoCC,

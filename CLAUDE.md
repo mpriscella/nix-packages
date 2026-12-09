@@ -19,7 +19,8 @@ trees. Adding a second input here would undo that.
 nix flake check          # Format check (alejandra) + builds every package
 nix fmt                  # Format all .nix files
 nix build .#<package>    # Build one package
-nix develop              # Dev shell; provides nix-update
+nix develop              # Dev shell; provides nix-update and the update scripts' tools
+nix develop -c scripts/update/<package>.sh   # Bump one package to upstream's latest
 ```
 
 Formatting is enforced: `alejandra --check` is a flake check, so unformatted
@@ -87,12 +88,29 @@ and that would recurse forever. Delete it once nixpkgs' version catches up. Its
 header comment has the update steps; `nix-update` can't regenerate its vendored
 `composer.lock`.
 
+## Updates
+
+`.github/workflows/update-packages.yml` runs daily and opens one PR per package
+(branch `update/<package>`) when upstream has a newer release. Each package has
+its own `scripts/update/<package>.sh`, built on `scripts/update/lib.sh`: find
+the latest version, rewrite `version`, regenerate any vendored lockfile, then
+refresh each hash by blanking it and reading the real one from the build's
+mismatch error. `fix_hash` calls must run in dependency order (`src` first).
+For `laravel` it also checks nixpkgs-unstable and, once nixpkgs has caught up,
+skips the bump and raises a warning to delete the shadow copy instead.
+
+`laravel`'s `vendorHash` depends on nixpkgs' composer, so bumping `flake.lock`
+can change it with no version bump. Rerun the hash fix (or the build) after
+updating `flake.lock`.
+
 ## Adding a package
 
 1. Create `pkgs/<name>.nix`.
 2. Register it in `default.nix`.
 3. Add a row to the README's Packages table.
-4. Run `nix fmt` and `nix flake check`.
+4. Add `scripts/update/<name>.sh` and a matrix entry in
+   `.github/workflows/update-packages.yml`.
+5. Run `nix fmt` and `nix flake check`.
 
 ## Consumers
 
