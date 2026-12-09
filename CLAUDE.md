@@ -76,6 +76,17 @@ from `package.json` to match. Its header comment has the update steps;
   `laravel-cloud-cli` stripped it from its completion scripts with
   `sed -n '/^#/,$p'`.
 
+### Shadowing a nixpkgs package
+
+`laravel` is in nixpkgs, but nixpkgs lags upstream releases, so
+`pkgs/laravel/` is a copy of nixpkgs' package that consumers get in its place.
+It is registered like any other package: `callPackage` on a file never reads
+`final.laravel`, so the overlay does not recurse. Do not write it as
+`pkgs.laravel.overrideAttrs` in `default.nix`, because `pkgs` there is `final`
+and that would recurse forever. Delete it once nixpkgs' version catches up. Its
+header comment has the update steps; `nix-update` can't regenerate its vendored
+`composer.lock`.
+
 ## Adding a package
 
 1. Create `pkgs/<name>.nix`.
