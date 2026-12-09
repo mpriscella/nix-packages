@@ -9,6 +9,7 @@ repo itself.
 | Package             | Binary        | Description                                   |
 | ------------------- | ------------- | --------------------------------------------- |
 | `laravel`           | `laravel`     | Laravel installer, ahead of nixpkgs (source)  |
+| `laravel-cli`       | `laravel`     | Standalone Laravel CLI: PHP, Rust and Go apps (prebuilt binary) |
 | `laravel-cloud-cli` | `cloud`       | CLI for Laravel Cloud (npm package)           |
 | `laravel-lsp`       | `laravel-lsp` | Official Laravel language server (prebuilt PHAR) |
 

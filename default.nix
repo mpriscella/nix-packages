@@ -5,6 +5,8 @@
 pkgs: {
   # Shadows nixpkgs' laravel until it catches up; see the package's header.
   laravel = pkgs.callPackage ./pkgs/laravel/package.nix {};
+  # Standalone Rust CLI (`laravel new --rust`); also installs `laravel`.
+  laravel-cli = pkgs.callPackage ./pkgs/laravel-cli.nix {};
   laravel-cloud-cli = pkgs.callPackage ./pkgs/laravel-cloud-cli/package.nix {};
   laravel-lsp = pkgs.callPackage ./pkgs/laravel-lsp.nix {};
 }
