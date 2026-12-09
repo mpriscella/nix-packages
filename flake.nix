@@ -51,6 +51,14 @@
             # Finds a package's latest GitHub release and rewrites its version
             # and src hash in place: `nix-update --flake laravel-cloud-cli`.
             pkgs.nix-update
+
+            # Used by scripts/update/*.sh, which the update-packages workflow
+            # runs: fetching upstream versions, and regenerating the lockfiles
+            # that nix-update can't.
+            pkgs.curl
+            pkgs.jq
+            pkgs.nodejs
+            pkgs.php.packages.composer
           ];
         };
       }

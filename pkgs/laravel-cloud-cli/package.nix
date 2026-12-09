@@ -1,11 +1,10 @@
 # Registered in ../../default.nix, which backs both `overlays.default` and
 # `packages.<system>.laravel-cloud-cli`.
 #
-# To update: bump `version`, regenerate ./package-lock.json from the new
-# release's package.json with devDependencies and scripts removed:
-#   npm install --package-lock-only --ignore-scripts
-# then clear both hashes and rebuild to get the new ones. Verify with
-# `nix build .#laravel-cloud-cli`.
+# To update: `nix develop -c scripts/update/laravel-cloud-cli.sh`, which bumps
+# `version`, regenerates ./package-lock.json from the new release's
+# package.json with devDependencies and scripts removed, and refreshes both
+# hashes. The Update Packages workflow runs it daily.
 {
   lib,
   buildNpmPackage,
