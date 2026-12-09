@@ -17,10 +17,10 @@
   php,
 }:
 # The standalone Laravel CLI (https://laravel.com/rust/docs/installation), a
-# Rust binary distinct from the Composer-based `laravel/installer` packaged in
-# pkgs/laravel/. Its `laravel new` scaffolds PHP, Rust (`--rust`) or Go
-# (`--go`) applications; the Composer installer has no such flags. Both
-# install a `laravel` binary, so a consumer should install one or the other.
+# Rust binary that replaces the Composer-based `laravel/installer` (nixpkgs'
+# `laravel`). Its `laravel new` scaffolds PHP, Rust (`--rust`) or Go (`--go`)
+# applications; the Composer installer has no such flags. Both install a
+# `laravel` binary, so a consumer should install one or the other.
 #
 # Upstream builds it with cargo-dist and publishes prebuilt archives to the
 # public laravel/cli-releases repo (source is private), so this fetches the

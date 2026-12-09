@@ -77,17 +77,6 @@ from `package.json` to match. Its header comment has the update steps;
   `laravel-cloud-cli` stripped it from its completion scripts with
   `sed -n '/^#/,$p'`.
 
-### Shadowing a nixpkgs package
-
-`laravel` is in nixpkgs, but nixpkgs lags upstream releases, so
-`pkgs/laravel/` is a copy of nixpkgs' package that consumers get in its place.
-It is registered like any other package: `callPackage` on a file never reads
-`final.laravel`, so the overlay does not recurse. Do not write it as
-`pkgs.laravel.overrideAttrs` in `default.nix`, because `pkgs` there is `final`
-and that would recurse forever. Delete it once nixpkgs' version catches up. Its
-header comment has the update steps; `nix-update` can't regenerate its vendored
-`composer.lock`.
-
 ## Updates
 
 `.github/workflows/update-packages.yml` runs daily and opens one PR per package
@@ -96,12 +85,9 @@ its own `scripts/update/<package>.sh`, built on `scripts/update/lib.sh`: find
 the latest version, rewrite `version`, regenerate any vendored lockfile, then
 refresh each hash by blanking it and reading the real one from the build's
 mismatch error. `fix_hash` calls must run in dependency order (`src` first).
-For `laravel` it also checks nixpkgs-unstable and, once nixpkgs has caught up,
-skips the bump and raises a warning to delete the shadow copy instead.
-
-`laravel`'s `vendorHash` depends on nixpkgs' composer, so bumping `flake.lock`
-can change it with no version bump. Rerun the hash fix (or the build) after
-updating `flake.lock`.
+`laravel-cli` is the exception: it pins one archive per platform and a build
+only fetches the current system's, so its script takes all four hashes from the
+release's `sha256.sum` instead.
 
 ## Adding a package
 
