@@ -8,6 +8,12 @@ on:
 
 jobs:
   check:
+    # In a GitHub stacked PR every PR runs this workflow, but the top one's
+    # merge ref already contains every change below it, so only the top runs
+    # the check. Pushes and unstacked PRs have no `stack` and always run.
+    if: >-
+      github.event.pull_request.stack == null ||
+      github.event.pull_request.stack.position == github.event.pull_request.stack.size
     strategy:
       fail-fast: false
       matrix:
