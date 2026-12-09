@@ -21,6 +21,8 @@ jobs:
         include:
           - package: laravel
             changelog: https://github.com/laravel/installer/releases
+          - package: laravel-cli
+            changelog: https://github.com/laravel/cli-releases/releases
           - package: laravel-cloud-cli
             changelog: https://github.com/laravel/cloud-cli/releases
           - package: laravel-lsp
