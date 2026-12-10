@@ -35,11 +35,11 @@
 #      the framework expects. $XDG_CACHE_HOME/$HOME resolve at wrapper runtime.
 stdenvNoCC.mkDerivation (finalAttrs: {
   pname = "laravel-lsp";
-  version = "0.0.31";
+  version = "0.0.32";
 
   src = fetchurl {
     url = "https://raw.githubusercontent.com/laravel/lsp/v${finalAttrs.version}/builds/laravel-lsp";
-    hash = "sha256-zZNreHfpwzgEzOVjHOOPM+YW5+hMNP7GkNabpVeNimY=";
+    hash = "sha256-htQ/AXsiR/HaQoiRqEp9tm0fREOghYMB/joNOEgsWlE=";
   };
 
   dontUnpack = true;
