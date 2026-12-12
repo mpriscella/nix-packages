@@ -41,19 +41,19 @@ let
   sources = {
     aarch64-darwin = {
       target = "aarch64-apple-darwin";
-      hash = "sha256-+Mon9Jr5TyKlD/bjaIhQ7O1gKZno1kYIq7eS/fyA7r0=";
+      hash = "sha256-MgcgXVKHiz97GYErupelnQNCH+Yi8HXttLrJS/ysjeA=";
     };
     x86_64-darwin = {
       target = "x86_64-apple-darwin";
-      hash = "sha256-pKFNt2MIxXaaiDDzoixaiehr9RtZQo4SbJtmHz8YZuo=";
+      hash = "sha256-VUd2I6UVhxOl4Qm/wmVBEfX9zWxu2+n3ow6CxHwQRH0=";
     };
     aarch64-linux = {
       target = "aarch64-unknown-linux-gnu";
-      hash = "sha256-lOhjmZRDRgZod0rSQwNSC6uFnrh6nz0UpeQzy8Fx6PE=";
+      hash = "sha256-UBNoA1UkajxEmvx4y1kuY4RiCDN70IQwJRmOJpO4XsA=";
     };
     x86_64-linux = {
       target = "x86_64-unknown-linux-gnu";
-      hash = "sha256-g3Il9JDtWuXmmKdT6qdhsp5QDE5xjJe/qxug/abdKB4=";
+      hash = "sha256-x5hVNKCusQqhBTFeoRyrLU9iTNm4+LUUimm7tMb4HMQ=";
     };
   };
 
@@ -63,7 +63,7 @@ let
 in
   stdenv.mkDerivation (finalAttrs: {
     pname = "laravel-cli";
-    version = "0.5.2";
+    version = "0.5.3";
 
     src = fetchurl {
       url = "https://github.com/laravel/cli-releases/releases/download/v${finalAttrs.version}/laravel-cli-${source.target}.tar.xz";
