@@ -27,11 +27,11 @@
 # update check is turned off below: updates come from bumping `version` here.
 buildNpmPackage (finalAttrs: {
   pname = "laravel-cloud-cli";
-  version = "0.8.8";
+  version = "0.8.11";
 
   src = fetchurl {
     url = "https://registry.npmjs.org/@laravel/cloud-cli/-/cloud-cli-${finalAttrs.version}.tgz";
-    hash = "sha256-VVae5W6PwQbWzFrP1oR4xLSyS+Wj6zKhY8NTQHPlQPY=";
+    hash = "sha256-TR/IRQHj3uMS7a4b+SduskjTg/8HMxsKz2S/JP8Jpns=";
   };
 
   # Upstream's lockfile is pnpm's, and npm needs its own. This one covers the
@@ -43,7 +43,7 @@ buildNpmPackage (finalAttrs: {
     mv package.json.new package.json
   '';
 
-  npmDepsHash = "sha256-bgMYTxUjdBobdz2kKNb/XwRQ54rBxCaXfJ8KRDBfFlk=";
+  npmDepsHash = "sha256-we22hA+Z1/GynWxRHkjI4VorGErrV8UYyDFQf4pS3JI=";
   dontNpmBuild = true;
 
   nativeBuildInputs = [installShellFiles];
